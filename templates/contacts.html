@@ -1,0 +1,23 @@
+{% extends "base.html" %} {% block content %}
+<h1 class="text-center mb-4">Контакти</h1>
+
+<form class="w-50 mx-auto">
+  <div class="mb-3">
+    <label class="form-label">Ім'я</label>
+    <input type="text" class="form-control" placeholder="Ваше ім'я" />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Email</label>
+    <input type="email" class="form-control" placeholder="email@example.com" />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Повідомлення</label>
+    <textarea class="form-control" rows="4"></textarea>
+  </div>
+
+  <button type="submit" class="btn btn-primary w-100">Відправити</button>
+</form>
+
+{% endblock %}

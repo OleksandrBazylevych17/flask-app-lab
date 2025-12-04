@@ -1,0 +1,38 @@
+{% extends "base.html" %} {% from "_render_field.html" import render_field %} {%
+block content %}
+<h1 class="text-center mb-4">Контакти</h1>
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %} {% for category, message in messages %}
+      <div
+        class="alert alert-{{ category }} alert-dismissible fade show"
+        role="alert"
+      >
+        {{ message }}
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="alert"
+          aria-label="Close"
+        ></button>
+      </div>
+      {% endfor %} {% endif %} {% endwith %}
+    </div>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <form method="POST" action="{{ url_for('contacts') }}">
+        {{ form.hidden_tag() }} {{ render_field(form.name, placeholder="Ваше
+        ім'я") }} {{ render_field(form.email, placeholder="email@example.com")
+        }} {{ render_field(form.phone, placeholder="+380xxxxxxxxx") }} {{
+        render_field(form.subject) }} {{ render_field(form.message, rows=4) }}
+        {{ form.submit(class="btn btn-primary w-100") }}
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

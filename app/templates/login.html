@@ -1,21 +1,21 @@
-{% extends "base.html" %} {% block content %}
-<h2>Login</h2>
+{% extends "base.html" %} {% from "_render_field.html" import render_field %} {%
+block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <h2 class="text-center mb-4">Login</h2>
 
-<form method="POST">
-  <input
-    type="text"
-    name="username"
-    class="form-control"
-    placeholder="Username"
-    required
-  />
-  <input
-    type="password"
-    name="password"
-    class="form-control mt-2"
-    placeholder="Password"
-    required
-  />
-  <button class="btn btn-primary mt-3">Sign in</button>
-</form>
+    <form method="POST" action="{{ url_for('users.login') }}" novalidate>
+      {{ form.csrf_token }} {{ render_field(form.username, placeholder="Enter
+      username") }} {{ render_field(form.password, placeholder="Enter password")
+      }}
+
+      <div class="mb-3 form-check">
+        {{ form.remember(class="form-check-input") }} {{
+        form.remember.label(class="form-check-label") }}
+      </div>
+
+      {{ form.submit(class="btn btn-primary w-100 mt-3") }}
+    </form>
+  </div>
+</div>
 {% endblock %}

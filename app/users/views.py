@@ -1,38 +1,47 @@
 from flask import render_template, request, redirect, url_for, session, flash, make_response
 from . import users_bp
-
+from .forms import LoginForm
 
 CORRECT_USERNAME = "user"
-CORRECT_PASSWORD = "123"
+CORRECT_PASSWORD = "1234"
 
 
 @users_bp.route("/login", methods=["GET", "POST"])
 def login():
-    if request.method == "POST":
-        username = request.form.get("username")
-        password = request.form.get("password")
+    if "user" in session:
+        return redirect(url_for("users.profile"))
+
+    form = LoginForm()
+
+    if form.validate_on_submit():
+        username = form.username.data
+        password = form.password.data
+        remember = form.remember.data
 
         if username == CORRECT_USERNAME and password == CORRECT_PASSWORD:
             session["user"] = username
-            flash("Welcome!", "success")
+
+            msg = "Ви успішно увійшли!"
+            if remember:
+                msg += " (Функція 'Запам'ятати мене' активована)"
+
+            flash(msg, "success")
             return redirect(url_for("users.profile"))
+        else:
+            flash("Невірний логін або пароль", "danger")
+            return redirect(url_for("users.login"))
 
-        flash("Wrong data! Try again!", "danger")
-        return redirect(url_for("users.login"))
+    return render_template("login.html", form=form)
 
-    return render_template("login.html")
-    
 
 @users_bp.route("/profile")
 def profile():
     if "user" not in session:
-        flash("You must log in first!", "danger")
+        flash("Спочатку потрібно увійти!", "danger")
         return redirect(url_for("users.login"))
 
     username = session["user"]
-
     cookies = request.cookies
-
     theme = cookies.get("theme", "light")
 
     return render_template("profile.html", username=username, cookies=cookies, theme=theme)
@@ -41,7 +50,7 @@ def profile():
 @users_bp.route("/logout")
 def logout():
     session.pop("user", None)
-    flash("You have logged out", "info")
+    flash("Ви вийшли з системи", "info")
     return redirect(url_for("users.login"))
 
 

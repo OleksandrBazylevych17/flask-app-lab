@@ -1,0 +1,53 @@
+{% extends "base.html" %} {% block content %}
+<h3>Theme:</h3>
+<a href="{{ url_for('users.theme', mode='light') }}" class="btn btn-light"
+  >Light</a
+>
+<a
+  href="{{ url_for('users.theme', mode='dark') }}"
+  class="btn btn-dark text-white"
+  >Dark</a
+>
+<div
+  class="p-3 {% if theme == 'dark' %}bg-dark text-light{% else %}bg-light{% endif %}"
+>
+  <h2>Welcome, {{ username }}!</h2>
+
+  <a href="{{ url_for('users.logout') }}" class="btn btn-danger mt-2">Logout</a>
+
+  <hr />
+
+  <h3>Add cookie:</h3>
+  <form method="POST" action="{{ url_for('users.add_cookie') }}">
+    <input name="key" placeholder="Key" class="form-control mb-2" />
+    <input name="value" placeholder="Value" class="form-control mb-2" />
+    <button class="btn btn-success">Add</button>
+  </form>
+
+  <h3 class="mt-4">Delete cookie by key:</h3>
+  <form method="POST" action="{{ url_for('users.delete_cookie') }}">
+    <input name="delete_key" placeholder="Key" class="form-control mb-2" />
+    <button class="btn btn-warning">Delete</button>
+  </form>
+
+  <a href="{{ url_for('users.delete_all') }}" class="btn btn-danger mt-3"
+    >Delete ALL cookies</a
+  >
+
+  <hr />
+
+  <h3>Cookies list:</h3>
+  <table class="table table-bordered">
+    <tr>
+      <th>Key</th>
+      <th>Value</th>
+    </tr>
+    {% for k, v in cookies.items() %}
+    <tr>
+      <td>{{ k }}</td>
+      <td>{{ v }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

@@ -6,6 +6,17 @@ CORRECT_USERNAME = "user"
 CORRECT_PASSWORD = "1234"
 
 
+@users_bp.route("/hi/<name>")
+def greetings(name):
+    age = request.args.get('age', 'Unknown')
+    return render_template("users/hi.html", name=name.upper(), age=age)
+
+
+@users_bp.route("/admin")
+def admin():
+    return redirect(url_for("users.greetings", name="ADMINISTRATOR", age=45))
+
+
 @users_bp.route("/login", methods=["GET", "POST"])
 def login():
     if "user" in session:

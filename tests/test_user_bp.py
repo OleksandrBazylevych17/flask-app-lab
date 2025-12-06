@@ -1,12 +1,19 @@
 import unittest
-from app import app  
+from app import create_app, db
 
 class FlaskAppTestCase(unittest.TestCase):
 
     def setUp(self):
-        """Налаштування клієнта тестування перед кожним тестом."""
-        app.config["TESTING"] = True
-        self.client = app.test_client()
+        self.app = create_app('test')
+        self.client = self.app.test_client()
+        
+        with self.app.app_context():
+            db.create_all()
+    
+    def tearDown(self):
+        with self.app.app_context():
+            db.session.remove()
+            db.drop_all()
 
     def test_greetings_page(self):
         """Тест маршруту /users/hi/<name>."""

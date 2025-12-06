@@ -6,10 +6,7 @@ logging.basicConfig(filename='form_data.log', level=logging.INFO,
                     format='%(asctime)s - %(message)s')
 
 def register_routes(app):
-    @app.route("/")
-    def resume():
-        return render_template("resume.html", title="Резюме")
-
+    
     @app.route("/contacts", methods=["GET", "POST"])
     def contacts():
         form = ContactForm()

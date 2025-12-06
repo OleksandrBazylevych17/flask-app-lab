@@ -1,0 +1,53 @@
+{% extends "base.html" %} {% block css %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('posts.static', filename='css/posts.css') }}"
+/>
+{% endblock %} {% block content %}
+<div class="post-detail-container">
+  <div class="post-detail-header">
+    <a href="{{ url_for('posts.list_posts') }}" class="btn btn-back"
+      >&larr; Back to Posts</a
+    >
+  </div>
+
+  <article class="post-detail-content">
+    <header class="post-detail-title-section">
+      <h1 class="post-detail-title">{{ post.title }}</h1>
+
+      <div class="post-detail-meta">
+        <span class="post-detail-category {{ post.category }}"
+          >{{ post.category }}</span
+        >
+        <span class="post-detail-date"
+          >{{ post.posted.strftime('%B %d, %Y') }}</span
+        >
+        <span class="post-detail-author"
+          >By <strong>{{ post.author }}</strong></span
+        >
+      </div>
+    </header>
+
+    <img
+      src="{{ url_for('posts.static', filename='img/default.png') }}"
+      alt="Post image"
+      class="post-detail-image"
+    />
+
+    <div class="post-detail-body">{{ post.content }}</div>
+  </article>
+
+  <div class="post-detail-actions">
+    <a
+      href="{{ url_for('posts.update', post_id=post.id) }}"
+      class="btn btn-edit"
+      >Edit Post</a
+    >
+    <a
+      href="{{ url_for('posts.delete', post_id=post.id) }}"
+      class="btn btn-delete"
+      >Delete Post</a
+    >
+  </div>
+</div>
+{% endblock %}
